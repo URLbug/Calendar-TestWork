@@ -1,6 +1,7 @@
 """News ranking is driven by interests and explicit feedback."""
 
 import unittest
+from contextlib import nullcontext
 from io import BytesIO
 from unittest.mock import patch
 
@@ -36,8 +37,9 @@ class NewsRankingTests(unittest.TestCase):
             "<pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate>"
             "</item></channel></rss>"
         ).encode()
-        open_feed.return_value.__enter__.return_value = BytesIO(xml)
+        open_feed.side_effect = lambda *args, **kwargs: nullcontext(BytesIO(xml))
         articles = NewsService().fetch(["наука"])
-        self.assertEqual(len(articles), 1)
+        self.assertGreaterEqual(len(articles), 1)
         self.assertEqual(articles[0]["source"], "Пример СМИ")
         self.assertEqual(articles[0]["url"], "https://example.org/story")
+        self.assertIn("культура", {article["topic"] for article in articles})

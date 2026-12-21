@@ -23,7 +23,8 @@ class NewsService:
 
     def fetch(self, topics: list[str]) -> list[dict]:
         articles: list[dict] = []
-        for topic in (topics or list(DEFAULT_TOPICS))[:6]:
+        search_topics = list(dict.fromkeys([*topics, *DEFAULT_TOPICS]))[:6]
+        for topic in search_topics:
             url = FEED_URL.format(query=quote(topic))
             try:
                 request = Request(url, headers={"User-Agent": "Calendar/1.0"})
