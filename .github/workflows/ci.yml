@@ -30,6 +30,12 @@ jobs:
         run: docker compose up -d --wait
       - name: Smoke test running app
         run: python -m unittest tests.smoke_http -v
+      - name: Install browser test tools
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser scenario and console check
+        run: python -m unittest tests.browser_smoke -v
       - name: Show container logs on failure
         if: failure()
         run: docker compose logs calendar
