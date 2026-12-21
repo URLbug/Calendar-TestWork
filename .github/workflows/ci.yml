@@ -36,6 +36,12 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Browser scenario and console check
         run: python -m unittest tests.browser_smoke -v
+      - name: Check backend logs
+        run: |
+          docker compose logs --no-color calendar > calendar.log
+          if grep -E ' ERROR |Traceback' calendar.log; then
+            exit 1
+          fi
       - name: Show container logs on failure
         if: failure()
         run: docker compose logs calendar
