@@ -13,7 +13,9 @@ class BrowserSmokeTests(unittest.TestCase):
     def test_profile_habits_and_clean_console(self):
         errors = []
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True)
+            browser = playwright.chromium.launch(
+                channel=os.environ.get("PLAYWRIGHT_CHANNEL"), headless=True
+            )
             page = browser.new_page()
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on(

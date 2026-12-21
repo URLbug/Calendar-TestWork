@@ -3,6 +3,7 @@
 import unittest
 from contextlib import nullcontext
 from io import BytesIO
+from pathlib import Path
 from unittest.mock import patch
 
 from backend.news import NewsService, rank_articles
@@ -31,15 +32,11 @@ class NewsRankingTests(unittest.TestCase):
     @patch("backend.news.urlopen")
     def test_fetch_parses_real_feed_fields(self, open_feed):
         xml = (
-            "<rss><channel><item><title>Новая статья</title>"
-            "<link>https://example.org/story</link>"
-            "<source>Пример СМИ</source>"
-            "<pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate>"
-            "</item></channel></rss>"
-        ).encode()
+            Path(__file__).resolve().parent.parent / "examples" / "news_feed.xml"
+        ).read_bytes()
         open_feed.side_effect = lambda *args, **kwargs: nullcontext(BytesIO(xml))
         articles = NewsService().fetch(["наука"])
         self.assertGreaterEqual(len(articles), 1)
-        self.assertEqual(articles[0]["source"], "Пример СМИ")
-        self.assertEqual(articles[0]["url"], "https://example.org/story")
+        self.assertEqual(articles[0]["source"], "Демонстрационное издание")
+        self.assertEqual(articles[0]["url"], "https://example.org/sample-article")
         self.assertIn("культура", {article["topic"] for article in articles})

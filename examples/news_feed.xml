@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Учебный пример RSS для тестов. Это не реальные новости. -->
+<rss version="2.0">
+  <channel>
+    <title>Демонстрационный источник</title>
+    <item>
+      <title>Пример заголовка для проверки парсера</title>
+      <link>https://example.org/sample-article</link>
+      <source>Демонстрационное издание</source>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
