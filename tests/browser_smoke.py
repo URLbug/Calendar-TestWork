@@ -33,16 +33,32 @@ class BrowserSmokeTests(unittest.TestCase):
             page.locator("#habit-name").fill("Привычка браузера")
             page.locator("#habit-form button[type=submit]").click()
             page.get_by_text("Привычка браузера").wait_for()
+            chosen_day = page.locator(
+                "#calendar-days .day:not(.outside)"
+            ).nth(1).get_attribute("data-day")
+            page.locator(f'[data-day="{chosen_day}"]').click()
             page.get_by_role(
                 "button", name="Отметить выполнение: Привычка браузера"
             ).click()
             page.get_by_role(
                 "button", name="Снять отметку: Привычка браузера"
             ).wait_for()
+            page.locator('[data-draw="tarot"]').click()
+            page.wait_for_function(
+                "!document.querySelector('#tarot-result')"
+                ".textContent.includes('Откройте карту')"
+            )
+            page.locator('[data-draw="dice"]').click()
+            page.get_by_text("Выпало", exact=False).wait_for()
             page.reload(wait_until="domcontentloaded")
+            page.locator(f'[data-day="{chosen_day}"]').click()
             page.get_by_role(
                 "button", name="Снять отметку: Привычка браузера"
             ).wait_for()
+            page.wait_for_function(
+                "!document.querySelector('#tarot-result')"
+                ".textContent.includes('Откройте карту')"
+            )
             self.assertEqual(errors, [])
             browser.close()
 
