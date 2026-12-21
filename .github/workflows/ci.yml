@@ -26,3 +26,13 @@ jobs:
         run: docker compose config -q
       - name: Build container
         run: docker compose build
+      - name: Start container
+        run: docker compose up -d --wait
+      - name: Smoke test running app
+        run: python -m unittest tests.smoke_http -v
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs calendar
+      - name: Stop container
+        if: always()
+        run: docker compose down -v
