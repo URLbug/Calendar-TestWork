@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Мой день — личный календарь</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="#today"><span class="brand-mark">✦</span> мой день</a>
+      <nav aria-label="Разделы">
+        <a href="#calendar">Календарь</a>
+        <a href="#habits">Привычки</a>
+        <a href="#news">Новости</a>
+      </nav>
+      <span class="header-date" id="header-date"></span>
+    </header>
+
+    <main id="today">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</p>
+          <h1>Хороший день<br>начинается здесь<span class="period">.</span></h1>
+          <p class="intro-copy">Планы, маленькие победы и то, что интересно именно вам — в одном спокойном месте.</p>
+        </div>
+        <div class="today-card">
+          <p class="card-kicker">В ФОКУСЕ СЕГОДНЯ</p>
+          <div class="today-number" id="today-number"></div>
+          <div class="today-month" id="today-month"></div>
+          <div class="today-divider"></div>
+          <p id="today-summary">Загружаем ваш день…</p>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel profile-panel" aria-labelledby="profile-heading">
+          <div class="panel-heading"><div><p class="eyebrow">01 / ОБО МНЕ</p><h2 id="profile-heading">Мой профиль</h2></div><span class="panel-icon">◌</span></div>
+          <p class="muted">Несколько деталей помогут сделать страницу вашей.</p>
+          <form id="profile-form">
+            <label for="profile-name">Как к вам обращаться</label>
+            <input id="profile-name" name="name" maxlength="80" placeholder="Ваше имя" autocomplete="given-name">
+            <label for="birth-date">Дата рождения</label>
+            <input id="birth-date" name="birth_date" type="date" required>
+            <label for="interests">Интересы <span class="label-hint">через запятую</span></label>
+            <input id="interests" name="interests" placeholder="Наука, культура, технологии">
+            <button class="button button-dark" type="submit">Сохранить профиль <span>↗</span></button>
+          </form>
+          <div class="profile-facts" id="profile-facts" aria-live="polite"></div>
+        </section>
+
+        <section class="panel calendar-panel" id="calendar" aria-labelledby="calendar-heading">
+          <div class="panel-heading"><div><p class="eyebrow">02 / ПЛАНИРОВАНИЕ</p><h2 id="calendar-heading">Календарь</h2></div><span class="panel-icon">▦</span></div>
+          <div class="calendar-toolbar">
+            <strong id="calendar-month"></strong>
+            <div class="calendar-actions"><button class="icon-button" id="previous-month" aria-label="Предыдущий месяц">←</button><button class="icon-button" id="next-month" aria-label="Следующий месяц">→</button></div>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div>
+          <div class="calendar-days" id="calendar-days" aria-label="Выбор дня"></div>
+          <div class="selected-day"><span>Выбранный день</span><strong id="selected-day-label"></strong></div>
+        </section>
+
+        <section class="panel habits-panel" id="habits" aria-labelledby="habits-heading">
+          <div class="panel-heading"><div><p class="eyebrow">03 / РИТМ</p><h2 id="habits-heading">Мои привычки</h2></div><span class="panel-icon">✓</span></div>
+          <p class="muted">Отметки относятся к выбранному дню. История сохранится после перезагрузки.</p>
+          <form id="habit-form" class="inline-form"><input id="habit-name" maxlength="80" required placeholder="Например, прогулка" aria-label="Новая привычка"><button class="button button-accent" type="submit" aria-label="Добавить привычку">＋</button></form>
+          <div id="habit-list" class="habit-list"></div>
+          <div class="habit-footer" id="habit-progress"></div>
+        </section>
+
+        <section class="panel entertainment-panel" aria-labelledby="entertainment-heading">
+          <div class="panel-heading"><div><p class="eyebrow">04 / ПАУЗА</p><h2 id="entertainment-heading">Момент для себя</h2></div><span class="panel-icon">✳</span></div>
+          <p class="muted">Небольшие развлекательные подсказки для выбранного дня.</p>
+          <div class="entertainment-grid">
+            <article class="mini-card mint"><span class="mini-icon">✶</span><h3>Установка дня</h3><p id="affirmation-result"></p></article>
+            <article class="mini-card cream"><span class="mini-icon">☼</span><h3>Гороскоп</h3><p id="horoscope-result"></p></article>
+            <article class="mini-card lilac"><span class="mini-icon">✧</span><h3>Карта Таро</h3><p id="tarot-result">Откройте карту, чтобы увидеть результат.</p><button type="button" class="text-button" data-draw="tarot">Открыть карту ↗</button></article>
+            <article class="mini-card peach"><span class="mini-icon">⚄</span><h3>Виртуальный кубик</h3><p id="dice-result">Бросьте кубик, чтобы увидеть число.</p><button type="button" class="text-button" data-draw="dice">Бросить кубик ↗</button></article>
+          </div>
+          <p class="fine-print">Таро, гороскоп и установки — развлечение. Карта и кубик выбираются один раз для каждого дня; повторное открытие показывает сохранённый результат.</p>
+        </section>
+      </div>
+
+      <section class="panel news-panel" id="news" aria-labelledby="news-heading">
+        <div class="panel-heading"><div><p class="eyebrow">05 / В МИРЕ</p><h2 id="news-heading">Новости для вас</h2></div><span class="panel-icon">↗</span></div>
+        <div class="news-toolbar"><p class="muted">Реальные материалы из RSS. Интересы и оценки меняют порядок новостей.</p><button class="button button-outline" id="refresh-news" type="button">Обновить ↻</button></div>
+        <div id="adaptation-summary" class="adaptation-summary"></div>
+        <div id="news-list" class="news-list" aria-live="polite"><p class="muted">Загружаем новости…</p></div>
+        <div class="news-footer"><button class="text-button" id="reset-adaptation" type="button">Сбросить оценки и адаптацию</button><span>Если источник недоступен, мы сообщим об этом и не покажем вымышленные статьи.</span></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>✦ мой день</span><span>Личный календарь · сделано для вашего ритма</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

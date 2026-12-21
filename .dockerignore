@@ -1,0 +1,7 @@
+.git
+.github
+tests
+*.db
+__pycache__
+.pytest_cache
+README.md

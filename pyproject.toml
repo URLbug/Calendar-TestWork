@@ -1,0 +1,13 @@
+[project]
+name = "personal-calendar"
+version = "1.0.0"
+description = "Personal calendar with habits, entertainment and adaptive real news"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]

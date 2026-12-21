@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+calendar.db
+*.db-shm
+*.db-wal
+.env
